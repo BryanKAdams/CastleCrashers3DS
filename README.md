@@ -2,19 +2,19 @@
 
 **Unofficial native New Nintendo 3DS port by BryanKAdamsTV.**
 
-[Download experimental beta v0.1.3](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.3) | [Setup guide](docs/GUIDE.md) | [Testing](docs/TESTING.md) | [Discord](https://discord.gg/WD84X5wzyX)
+[Download experimental beta v0.1.4](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.4) | [Setup guide](docs/GUIDE.md) | [Testing](docs/TESTING.md) | [Discord](https://discord.gg/WD84X5wzyX)
 
 > Early public test: real gameplay tested in Azahar, not yet verified on a physical console. Expect missing original dialogue, incomplete menus, slow loads and other bugs. A complete campaign is not validated.
 
 ## What you need
 - Homebrewed **New** Nintendo 3DS, New 3DS XL or New 2DS XL with FBI. Original 3DS models are not supported.
-- Your own compatible Steam copy of Castle Crashers.
+- Your own matching current Steam 3.3 copy of Castle Crashers; other executable fingerprints are rejected by the text extractor.
 - Python 3.11+, NumPy and FFmpeg, installed separately. Windows setup tested; macOS/Linux CLI intended but unverified.
 - FAT32 SD card, at least 1 GB free, and backups of existing saves.
 
 Download the Setup ZIP (recommended). Its asset-free CIA comes with local data conversion scripts. The separate CIA is only for users who already have matching prepared data. Follow the guide to convert your own installation; no game files are included.
 
-**0.1.3 early-room update:** prevents an indefinite native collision loop and expands owner-local Barracks NPC tutorial text. Update the CIA and run the [text-only repair](docs/GUIDE.md#text-only-repair-for-existing-players) for existing installs; no complete recook required. Magic trail and [audio-only repair](docs/GUIDE.md#audio-repair-for-existing-players) remain available.
+**0.1.4 update:** 467 verified owner-local English text entries, restored map labels, and a fix for false GPU timeouts caused by a backwards clock sample. One confirmed Swamp Village merchant line and other optional/overflow IDs remain unresolved; the reporter still needs to retest the precise freeze. Existing players can install the new CIA and use the [text-only repair](docs/GUIDE.md#text-only-repair-for-existing-players) without a full recook. Earlier magic trail and [audio-only repair](docs/GUIDE.md#audio-repair-for-existing-players) remain available.
 
 ## What works in the current build
 Native ARM11/PICA200 gameplay via an adapted cc-vita engine. Controller-operated character selection, intro, early combat, map navigation, checkpoint saves/cold reload, pause/resume and clean exit were exercised in Azahar. Sound initialized and tested with owner-local data. See testing for scope and remaining limitations.

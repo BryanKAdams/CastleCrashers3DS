@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.4 - dialogue, map and freeze fixes
+- Recover 467 verified English rows (361 literal IDs and 106 dynamically selected rows) from the matching current Steam 3.3 executable. Restore original map labels, final magic trainer page and additional merchant bubbles.
+- Fix false GPU timeout on backwards emulator-clock samples using an independent bounded wait budget, and clamp negative profiling deltas; genuine stalls still stop safely. Retain the collision/combat-loop and looping PCM guards.
+- Setup and text-only repair: 17 tests passed. Existing players update the CIA and strings_en.txt only, no complete recook.
+- A confirmed Swamp Village merchant line and optional/overflow IDs remain unresolved; exact natural freeze awaits reporter retest. No complete campaign or physical hardware validation.
+
 ## v0.1.3 - early-room freeze and dialogue fixes
 - Bound and validate both native wall-group collision loops, preventing a reproducible hang on invalid numeric bounds.
 - Exact old/new Azahar callback regression: old tick 900 stall; new 1,100 ticks and ten handled cases.

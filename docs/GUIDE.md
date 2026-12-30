@@ -1,17 +1,27 @@
-# Castle Crashers 3DS - v0.1.3 experimental beta - early-room fixes
+# Castle Crashers 3DS - v0.1.4 experimental beta
 
 Unofficial native New Nintendo 3DS port by BryanKAdamsTV. Bring your own Steam installation. This is an early public test, not a finished campaign or a hardware-certified release.
 
 ## What you need
 - New Nintendo 3DS, New 3DS XL or New 2DS XL with homebrew support and FBI. Original 3DS models are not supported.
-- Your own compatible Steam Castle Crashers installation; other game revisions are unverified.
+- Your own matching current Steam 3.3 Castle Crashers installation; other executable fingerprints are rejected by the verified English extractor.
 - Python 3.11+ with NumPy and FFmpeg available locally. Windows is the tested setup platform. The Python CLI is intended to be portable; macOS/Linux full setup has not been validated.
 - At least 2 GB free on your computer and 1 GB free on your FAT32 SD card. Back up your saves first.
 - For sound, your own DSP firmware dump if required by your homebrew environment.
 
+## Downloads
+
+All files are available in the [v0.1.4 release](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.4). Verify SHA-256 against the included SHA256SUMS.txt.
+
+| File | Purpose | SHA-256 |
+| --- | --- | --- |
+| [CastleCrashers3DS-Setup-0.1.4.zip](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.4/CastleCrashers3DS-Setup-0.1.4.zip) | New installs | `d065fa5470bbe8e83f62f9cb0acf094b534939788d33b1eef0dbe2c5c1bf20ad` |
+| [CastleCrashers3DS-0.1.4.cia](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.4/CastleCrashers3DS-0.1.4.cia) | Existing installs | `5f8edfa9715b57818bd697ee6a9cc3b3621d1584bdae5449390813a8e82c900c` |
+| [CastleCrashers3DS-TextRepair-0.1.4.zip](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.4/CastleCrashers3DS-TextRepair-0.1.4.zip) | Refresh only dialogue | `644de8fd8b5ed424983e234a551b242e6b41813e2473732a086f4cba5066110c` |
+
 ## Audio repair for existing players
 
-Already using 0.1.0, 0.1.1 or 0.1.2? Back up your saves, then install the standalone 0.1.3 CIA over the existing application using FBI. Do not uninstall the old title first. The title ID and prepared data format are unchanged. For corrected NPC dialogue, also use the text-only repair below. Audio repair remains optional.
+Already using 0.1.0–0.1.3? Back up your saves, then install the standalone 0.1.4 CIA over the existing application using FBI. Do not uninstall the old title first. The title ID and prepared data format are unchanged. For corrected NPC dialogue, also use the text-only repair below. Audio repair remains optional.
 The Setup retains the 0.1.1 audio repair and validates all 46 music tracks and 420 sound effects, including sound_darkjet, sound_cling1 and sound_cling2.
 It can rebuild only audio from your own compatible Steam installation in a NEW local folder.
 On Windows, run `powershell -File .\Setup.ps1 -AudioOnly`. Or run:
@@ -23,17 +33,17 @@ The new checks reject missing or invalid audio and never overwrite an existing s
 
 ## Text-only repair for existing players
 
-The updated extractor recovers 44 verified English entries (42 additional Barracks NPC tutorial fields) from a matching owner-local Steam executable. New installs run it automatically if the full English extractor is unsupported. Existing installs need a refreshed strings_en.txt; the CIA alone cannot provide retail dialogue. Item and combat trainer first-page text was visibly restored in the ordinary Azahar gameplay route.
+The updated extractor recovers 467 verified English entries (361 literal IDs and 106 dynamically selected rows) from a matching owner-local current Steam 3.3 executable. New installs run it automatically if the full English extractor is unsupported. Existing installs need a refreshed strings_en.txt; the CIA alone cannot provide retail dialogue. Item and combat trainer first-page text was visibly restored in the ordinary Azahar gameplay route.
 
-1. Extract the 0.1.3 Setup ZIP. On Windows run `powershell -File .\Setup.ps1 -TextOnly`.
+1. Extract the 0.1.4 TextRepair ZIP (Python 3 only; neither NumPy nor FFmpeg needed), or extract the full Setup ZIP and on Windows run `powershell -File .\Setup.ps1 -TextOnly`.
 2. Select your own installed Castle Crashers castle.exe and a NEW local output folder. Optionally select your old strings_en.txt to preserve other local rows.
 3. Back up the old SD file, then copy only the generated strings_en.txt to 3ds/castle-crashers/. You do not need to recook audio or game data.
 
-Direct Python command (Windows, macOS or Linux):
+Direct Python command from the extracted TextRepair ZIP (Windows, macOS or Linux):
 
-    python setup/extract_verified_strings.py --exe "PATH_TO_STEAM_INSTALL/castle.exe" --out "NEW_TEXT_FOLDER"
+    python extract_verified_strings.py --exe "PATH_TO_STEAM_INSTALL/castle.exe" --out "NEW_TEXT_FOLDER"
 
-Optionally append --merge-from "PATH_TO_OLD_STRINGS_EN_TXT". Unsupported executable fingerprints and malformed tables are rejected; the tool never overwrites the original or SD files. More original dialogue, including three special magic tutorial entries, is still unresolved.
+For the full Setup ZIP, use `python setup/extract_verified_strings.py` instead. Optionally append --merge-from "PATH_TO_OLD_STRINGS_EN_TXT". Unsupported executable fingerprints and malformed tables are rejected; the tool never overwrites the original or SD files. One confirmed Swamp Village merchant line (ID78) remains unresolved, along with optional/overflow IDs. Matching emulator captures verify the final magic trainer page, selected merchant bubbles and map labels; other recovered entries are record-verified but not individually runtime-tested.
 
 ## Install
 1. Extract this entire archive. In Steam, locate Castle Crashers via Properties > Installed Files > Browse.
@@ -44,12 +54,16 @@ Optionally append --merge-from "PATH_TO_OLD_STRINGS_EN_TXT". Unsupported executa
 
 Command (from the extracted folder):
 
-    python setup/setup_castle.py --steam-install "PATH_TO_STEAM_INSTALL" --output "NEW_LOCAL_STAGING_FOLDER" --player-cia "Castle-Crashers-3DS.cia" --expected-cia-sha256 4972D8379FBDD82FCF3EE4F777C6508D7176EEF2D29D96E9EE8E22BEE032AC6D
+    python setup/setup_castle.py --steam-install "PATH_TO_STEAM_INSTALL" --output "NEW_LOCAL_STAGING_FOLDER" --player-cia "Castle-Crashers-3DS.cia" --expected-cia-sha256 5F8EDFA9715B57818BD697EE6A9CC3B3621D1584BDAE5449390813A8E82C900C
 
 If needed install NumPy with your local Python package manager, and install FFmpeg separately. Python, NumPy, FFmpeg, Steam game files, audio and firmware are not included.
 
 ## Controls
 Circle Pad/D-pad moves or selects. A joins/confirms, START begins in the lobby. In game: Y light attack, X heavy attack, B jump, A item, L block, R magic, ZL/ZR cycle items. START pauses; A or START resumes, X toggles sound in pause. START+SELECT exits cleanly. On the map, D-pad moves and A enters the highlighted level. Checkpoint saves are not arbitrary mid-level saves.
+
+## GPU-clock timeout fix in 0.1.4
+
+A backwards emulator clock sample could underflow the timer subtraction and trigger a false GPU timeout. The renderer now uses an independent bounded wait budget and clamps backwards profiling deltas; genuine GPU stalls still stop safely. The targeted regression passed. The reporter must still retest the precise natural freeze, and this is not a guarantee that all freezes are fixed.
 
 ## Early-room collision hang fix
 
@@ -62,7 +76,7 @@ The charge aura now selects the character-specific particle effect and fades aft
 ## Current limitations
 Actual owner-local data and the exact matching player CXI were exercised in Azahar. Local conversion produced 233 game packages, four fonts and 466 owner-derived audio files, about 663 MiB. Combat, map navigation, checkpoint save/cold reload and pause/resume were tested. Two 3,400-frame Azahar replays with the complete audio pack recorded 79 effect callbacks per replay, no logged audio unavailability, and no underruns. These replays did not independently reproduce the three specific combat callbacks. No complete campaign or physical console gameplay performance has been verified.
 
-The original title/options flow and much of Remastered's menu/tutorial/story text are incomplete. The optional text extractor rejects unsupported source versions; a version-verified fallback recovers 44 original lobby and Barracks tutorial entries on the matching executable. Missing text and longer loading times are expected. Other revisions and multiplayer are unverified. Keep backups and report reproducible issues.
+The original title/options flow and much of Remastered's menu/tutorial/story text are incomplete. The optional text extractor rejects unsupported source versions; a version-verified fallback recovers 467 original English entries on the matching current Steam 3.3 executable. One confirmed merchant line and other optional/overflow IDs remain unresolved. Missing text and longer loading times are expected. Other revisions and multiplayer are unverified. Keep backups and report reproducible issues.
 
 This CIA is asset-free and has a generic Homebrew icon. Private personalized artwork/music are not distributed. The standalone CIA does not work without locally prepared matching game data. Never share your converted files, audio, firmware or saves.
 

@@ -1,4 +1,4 @@
-# v0.1.3 testing and limitations
+# v0.1.4 testing and limitations
 
 ## Emulator evidence
 - Normal boot enters character selection at about 30 guest ticks/s, not a complete original title flow.
@@ -25,6 +25,12 @@
 - Exact owner-local English extraction expanded from 2 to 44 rows, retaining other valid rows on optional merge. The item and combat trainers' first pages display text in the original bubbles in the ordinary input captures. Three later magic tutorial rows and subsequent dialogue are not confidently mapped.
 - All 17 synthetic setup and text tests passed, including unsupported revision rejection and preservation of existing local rows. Text-only repair writes a new directory, never edits the SD or saves.
 
+## 0.1.4 dialogue, map and GPU-clock regression
+- The current supported Steam 3.3 executable yields 467 verified English rows (361 literal and 106 dynamically chosen). Exact fingerprint and per-row hashes are checked; no older executable is required. A confirmed Swamp Village merchant line (ID78) and optional/overflow IDs are unresolved. Source/record verification is not the same as an individual runtime check.
+- Matched Azahar fixtures verified the map footer/location labels, the final magic trainer page and selected merchant bubbles. These fixtures do not establish natural campaign progression.
+- A negative emulator clock delta previously underflowed the GPU wait timer. Targeted regression exercised the independent bounded wait budget and profiling clamp. Genuine GPU stalls still stop safely; the reporter needs to retest the precise natural freeze.
+- All 17 packaged tests passed after the final documentation-only repack. Installer and text extractor code are identical to the tested candidate.
+
 ## Hardware
 No physical console gameplay run of the frozen player. Earlier synthetic GPU benchmarks are not gameplay FPS evidence. No end-to-end campaign, multiplayer, all characters/levels, or older console compatibility claim.
 
@@ -32,4 +38,4 @@ No physical console gameplay run of the frozen player. Earlier synthetic GPU ben
 Missing original title/options and remaining menu/tutorial/dialogue text, some imperfect visuals, potential long first loads and later-game memory issues. Full story progression, broad storefront/revision compatibility, and physical hardware performance unverified. Requires New 3DS extended application memory; homebrew launcher 3DSX is not supported. Checkpoint save behavior only, not arbitrary mid-level saving. Keep backups.
 
 ## Release identity
-The standalone CIA and included CIA are byte-identical. SHA-256 4972D8379FBDD82FCF3EE4F777C6508D7176EEF2D29D96E9EE8E22BEE032AC6D. Code-only ExeFS, generic Homebrew icon, no RomFS or commercial assets. Exact matching CXI tested in Azahar.
+The standalone CIA and included CIA are byte-identical. SHA-256 5F8EDFA9715B57818BD697EE6A9CC3B3621D1584BDAE5449390813A8E82C900C. Code-only ExeFS, generic Homebrew icon, no RomFS or commercial assets. Exact matching CXI tested in Azahar.
