@@ -2,7 +2,7 @@
 
 **Unofficial native New Nintendo 3DS port by BryanKAdamsTV.**
 
-[Download experimental beta v0.1.2](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.2) | [Setup guide](docs/GUIDE.md) | [Testing](docs/TESTING.md) | [Discord](https://discord.gg/WD84X5wzyX)
+[Download experimental beta v0.1.3](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.3) | [Setup guide](docs/GUIDE.md) | [Testing](docs/TESTING.md) | [Discord](https://discord.gg/WD84X5wzyX)
 
 > Early public test: real gameplay tested in Azahar, not yet verified on a physical console. Expect missing original dialogue, incomplete menus, slow loads and other bugs. A complete campaign is not validated.
 
@@ -14,7 +14,7 @@
 
 Download the Setup ZIP (recommended). Its asset-free CIA comes with local data conversion scripts. The separate CIA is only for users who already have matching prepared data. Follow the guide to convert your own installation; no game files are included.
 
-**0.1.2 magic trail update:** character-specific charge particles fade when R is released. Existing users can update the CIA without reconverting data; [audio-only repair](docs/GUIDE.md#audio-repair-for-existing-players) from 0.1.1 remains available.
+**0.1.3 early-room update:** prevents an indefinite native collision loop and expands owner-local Barracks NPC tutorial text. Update the CIA and run the [text-only repair](docs/GUIDE.md#text-only-repair-for-existing-players) for existing installs; no complete recook required. Magic trail and [audio-only repair](docs/GUIDE.md#audio-repair-for-existing-players) remain available.
 
 ## What works in the current build
 Native ARM11/PICA200 gameplay via an adapted cc-vita engine. Controller-operated character selection, intro, early combat, map navigation, checkpoint saves/cold reload, pause/resume and clean exit were exercised in Azahar. Sound initialized and tested with owner-local data. See testing for scope and remaining limitations.

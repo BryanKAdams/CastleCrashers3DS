@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.3 - early-room freeze and dialogue fixes
+- Bound and validate both native wall-group collision loops, preventing a reproducible hang on invalid numeric bounds.
+- Exact old/new Azahar callback regression: old tick 900 stall; new 1,100 ticks and ten handled cases.
+- Ordinary 3,400-tick input route reached Royal Hall combat, three kills, save/map and re-entry; zero skipped draws or audio underruns.
+- Recover 42 additional Barracks tutorial text fields from the matching owner-local Steam executable, for 44 entries total. An optional text-only repair preserves other valid local rows. Item and combat trainer first-page bubbles verified visually.
+- Existing installs: update CIA plus strings_en.txt via the text-only repair; no recook. Other dialogue and the reporter's natural freeze trigger remain unverified.
+
 ## v0.1.2 - magic trail fix
 - Correct character-specific magic charge aura; particles expire instead of repeating after R release.
 - Green Knight, Pink Knight and Hatty verified with real controller sequences in Azahar; no skipped draws or audio underruns.
