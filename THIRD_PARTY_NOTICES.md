@@ -9,8 +9,8 @@ The following credits are supported by the current local development tree and a 
 | [stb_image](https://github.com/nothings/stb) | Image-loading dependency | MIT alternative or public domain; MIT copyright 2017 Sean Barrett |
 | [ethteck/castlecrashers](https://github.com/ethteck/castlecrashers) | Reference for local owned-game asset unpacker | MIT; Copyright (c) 2022 Ethan Roseman; local adaptation retains exact upstream notice |
 | [Aurora](https://github.com/AxioDL/aurora) / 3DS-SDK 0.2.0 native audio | PCM transport and audio device owner | Two linked translation units and headers explicitly SPDX MIT; preserve applicable notices |
-| [Citro3D](https://github.com/devkitPro/citro3d) | Native PICA200 GPU runtime | zlib; copyright 2014–2018 fincs |
-| [libctru](https://github.com/devkitPro/libctru/blob/master/README.md#license) | 3DS userland runtime | zlib-style terms; retain attribution |
+| [Citro3D 1.7.1](https://github.com/devkitPro/citro3d/tree/v1.7.1) | Native PICA200 GPU runtime | zlib; copyright 2014–2018 fincs |
+| [libctru 2.6.2](https://github.com/devkitPro/libctru/blob/v2.6.2/README.md#license) | 3DS userland runtime | zlib-style terms; retain attribution |
 | [GCC runtime libraries](https://gcc.gnu.org/onlinedocs/libstdc%2B%2B/manual/license.html) and devkitARM newlib | C/C++ target runtime | GCC Runtime Library Exception applies to eligible target code; identify exact newlib notices and GCC runtime file exceptions before release |
 
 ## SDK linkage qualification
@@ -19,6 +19,6 @@ The development link map includes only `pcm_transport.o` and `audio_device_owner
 
 Python, NumPy and FFmpeg are owner-installed prerequisites and are not included in the development staging wrapper. The local unpacker is a project adaptation of the public MIT reference. The exact upstream code notice is retained in the private release candidate. Those rights do not include the game's assets, audio, text, executable or firmware.
 
-Pinned target runtime: devkitARM r66, GCC 15.1.0, newlib 4.5.0 (20241231). The candidate includes upstream GCC Runtime Library Exception, GPLv3, newlib COPYING.NEWLIB and libctru notice texts. The development map also extracts 26 libsysbase.a members; attribution and exact redistribution terms for the devkitARM r66 patch-added files remain to be established against the final build. No player copy or complete setup package has been approved.
+Pinned target runtime: devkitARM r66, GCC 15.1.0, newlib 4.5.0 (20241231). The candidate includes upstream GCC Runtime Library Exception, GPLv3, newlib COPYING.NEWLIB and libctru notice texts. The development map also extracts 26 libsysbase.a members; precise attribution and redistribution terms for the devkitARM r66 patch-added C files are not yet established. The final frozen binary's map confirms the same 26-member libsysbase dependency; the official historical contribution and exact package version are documented locally, but this is not a grant. The exact Citro3D 1.7.1 and libctru 2.6.2 source license notices were matched against their pinned revisions. No player copy or complete setup package has been approved.
 
 Before release, attach the exact license notices and text required by the actually distributed components (including setup dependencies and linked libraries). This file is a provisional attribution list, not a final redistribution grant.
