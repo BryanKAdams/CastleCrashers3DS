@@ -1,13 +1,22 @@
 # Third-party notices (development; package audit pending)
 
-The following credits are supported by the current local development tree. They do not establish the contents of a future binary. No Castle Crashers assets, artwork, game data, or soundtrack may be distributed in the release package.
+The following credits are supported by the current local development tree and a development player link-map inspection. Recheck against the frozen release binary. No Castle Crashers assets, artwork, game data, or soundtrack may be distributed in the release package.
 
 | Project | Use | Terms |
 | --- | --- | --- |
 | [cc-vita](https://github.com/unclejahjah/cc-vita), revision d9717a3f98acc62f2231ea799a4689dcb715a96d | Flash engine reference/fork | MIT; Copyright (c) 2026 unclejahjah |
 | [libtess2](https://github.com/memononen/libtess2) | Mesh tessellation | SGI Free Software License B 2.0; see upstream and vendored license |
-| [stb](https://github.com/nothings/stb) | Image-loading dependency | See vendored header's license terms |
+| [stb_image](https://github.com/nothings/stb) | Image-loading dependency | MIT alternative or public domain; MIT copyright 2017 Sean Barrett |
 | [ethteck/castlecrashers](https://github.com/ethteck/castlecrashers) | Reference for local owned-game asset unpacker | MIT; Copyright (c) ethteck, as credited by the local tool |
-| [devkitPro](https://devkitpro.org) and 3DS-SDK | Native hardware toolchain/runtime | Exact linked-component licenses to be audited from final binary/toolchain |
+| [Aurora](https://github.com/AxioDL/aurora) / 3DS-SDK 0.2.0 native audio | PCM transport and audio device owner | Two linked translation units and headers explicitly SPDX MIT; preserve applicable notices |
+| [Citro3D](https://github.com/devkitPro/citro3d) | Native PICA200 GPU runtime | zlib; copyright 2014–2018 fincs |
+| [libctru](https://github.com/devkitPro/libctru/blob/master/README.md#license) | 3DS userland runtime | zlib-style terms; retain attribution |
+| [GCC runtime libraries](https://gcc.gnu.org/onlinedocs/libstdc%2B%2B/manual/license.html) and devkitARM newlib | C/C++ target runtime | GCC Runtime Library Exception applies to eligible target code; identify exact newlib notices and GCC runtime file exceptions before release |
+
+## SDK linkage qualification
+
+The development link map includes only `pcm_transport.o` and `audio_device_owner.o` from `libaurora3ds_audio.a`. Their exact source files and direct headers are marked MIT; there are no extracted `libpica_native`, `libpica_scene`, `libaurora3ds_sys` or legacy GameCube GX translation objects in that map. The SDK package as a collection includes GPL-licensed code; do not assume every SDK object is MIT. Do not distribute the whole SDK or build toolchain in Setup. No other required notices may be omitted merely because the runtime is native.
+
+Python, NumPy and FFmpeg are owner-installed prerequisites and are not included in the development staging wrapper. The private unpacker's redistribution rights and release packaging remain separate gates.
 
 Before release, attach the exact license notices and text required by the actually distributed components (including setup dependencies and linked libraries). This file is a provisional attribution list, not a final redistribution grant.
