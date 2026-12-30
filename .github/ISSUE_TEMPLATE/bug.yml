@@ -1,0 +1,44 @@
+name: Report a problem
+description: Report a reproducible issue in an approved Castle Crashers 3DS build
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Check [development status](https://github.com/BryanKAdams/CastleCrashers3DS/blob/main/docs/TESTING.md) first. Do not upload game files, music, converted data, saves, keys or personal information."
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [New 3DS, New 3DS XL, New 2DS XL, Azahar emulator, Other]
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Exact player version
+    validations: {required: true}
+  - type: input
+    id: game_revision
+    attributes:
+      label: Game edition or Steam version
+    validations: {required: true}
+  - type: input
+    id: scene
+    attributes:
+      label: Scene, level, and display / audio settings
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce and what happened
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations: {required: true}
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant sanitized error text (no game files or personal information)
+    validations: {required: false}
