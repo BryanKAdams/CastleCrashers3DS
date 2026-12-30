@@ -12,7 +12,7 @@ This is a **planned setup workflow**, not a download or an installation guarante
 - The proposed setup creates files locally from your own installation; it is not a download of game files. It needs no Steam login details or signing keys.
 
 - For audio, the console or emulator needs its own legitimate DSP firmware dump in `3ds/dspfirm.cdc` if required by the user’s homebrew environment. The setup package will never include this firmware.
-- The current development staging wrapper has been tested locally on the owner's own Steam installation. It is not available to players yet. The development workflow uses Python, NumPy and a locally installed FFmpeg.
+- The current development staging wrapper has been tested locally on the owner's own Steam installation. The optional English text extractor does not support this Remastered executable's menu table; it reports an unavailable text table rather than generating guessed text. It is not available to players yet. The development workflow uses Python, NumPy and a locally installed FFmpeg.
 
 ## Proposed Setup and installation workflow
 
@@ -33,6 +33,7 @@ sdmc:/3ds/castle-crashers/
   cooked/             (optional local cache, if supported)
   music/              (owner-derived PCM16, stereo, 32 kHz)
   sfx/                (owner-derived PCM16, stereo, 32 kHz)
+  strings_en.txt      (optional verified owner-extracted English text)
   save.dat            (player data; never overwrite during updates)
 sdmc:/cias/
   Castle-Crashers-3DS.cia  (future approved player, not diagnostic)
