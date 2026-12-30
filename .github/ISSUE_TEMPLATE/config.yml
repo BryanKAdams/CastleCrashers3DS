@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Development status and setup guide
+    url: https://github.com/BryanKAdams/CastleCrashers3DS/blob/main/docs/GUIDE.md
+    about: Read current limitations and planned setup before posting.
+  - name: Discord community
+    url: https://discord.gg/WD84X5wzyX
+    about: Follow development or get help with reproducible issues.
