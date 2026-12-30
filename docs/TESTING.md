@@ -18,6 +18,12 @@ The following diagnostic results are not from the final player build and do not 
 | Barracks | 22.8 s | 3.7 s |
 | Level 1 (diagnostic jump) | 6.9 s | 0.9 s |
 
+### Local setup validation (not a public release)
+
+- The development wrapper staged all 233 local packages, 4 font files, and 466 owner-provided audio files (46 music, 420 effects) without errors. It used the runtime's expected 32 kHz stereo PCM16 format, preserved filename case, and checked nonempty frame-aligned outputs.
+- Complete private staging measured 694,721,141 bytes; neither firmware nor saves were copied. Four synthetic setup tests passed, exercising staging, refusal to overwrite saves, bad archive/manifest rejection, and missing package rejection.
+- This validates the owner's local staging, not compatibility with other installs, complete gameplay, or a distributable installer. No actual game data was included in this repository.
+
 ### Synthetic scenes on physical New 3DS XL
 
 These are **synthetic engine renderer tests**, not real levels or player FPS measurements.
