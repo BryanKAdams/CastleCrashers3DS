@@ -2,7 +2,7 @@
 
 **Unofficial native New Nintendo 3DS port by BryanKAdamsTV.**
 
-[Download experimental beta v0.1.0](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.0) | [Setup guide](docs/GUIDE.md) | [Testing](docs/TESTING.md) | [Discord](https://discord.gg/WD84X5wzyX)
+[Download experimental beta v0.1.1](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.1) | [Setup guide](docs/GUIDE.md) | [Testing](docs/TESTING.md) | [Discord](https://discord.gg/WD84X5wzyX)
 
 > Early public test: real gameplay tested in Azahar, not yet verified on a physical console. Expect missing original dialogue, incomplete menus, slow loads and other bugs. A complete campaign is not validated.
 
@@ -13,6 +13,8 @@
 - FAT32 SD card, at least 1 GB free, and backups of existing saves.
 
 Download the Setup ZIP (recommended). Its asset-free CIA comes with local data conversion scripts. The separate CIA is only for users who already have matching prepared data. Follow the guide to convert your own installation; no game files are included.
+
+**0.1.1 audio setup update:** validates the complete audio pack and offers [audio-only repair](docs/GUIDE.md#audio-repair-for-existing-players) without reinstalling the player or touching saves. The CIA is unchanged from 0.1.0.
 
 ## What works in the current build
 Native ARM11/PICA200 gameplay via an adapted cc-vita engine. Controller-operated character selection, intro, early combat, map navigation, checkpoint saves/cold reload, pause/resume and clean exit were exercised in Azahar. Sound initialized and tested with owner-local data. See testing for scope and remaining limitations.

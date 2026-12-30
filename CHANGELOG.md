@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.1 - audio setup update
+- Added audio-only repair for existing installations; no CIA reinstall or game extraction needed.
+- Validates all 46 music and 420 SFX entries, including darkjet and cling1/2. Rejects incomplete, duplicate or malformed outputs.
+- The exact 0.1.0 player CIA is unchanged. Setup and regression tests use complete locally converted audio.
+- Windows owner-local audio-only conversion verified; still experimental, physical gameplay unverified.
+
 ## v0.1.0 - experimental public beta
 - First asset-free public CIA and local setup ZIP.
 - Native PICA200 rendering, early gameplay, control hints, map navigation and checkpoint saving/cold reload.

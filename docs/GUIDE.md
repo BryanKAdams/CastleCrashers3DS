@@ -1,4 +1,4 @@
-# Castle Crashers 3DS - v0.1.0 experimental beta
+# Castle Crashers 3DS - v0.1.1 experimental beta — audio setup update
 
 Unofficial native New Nintendo 3DS port by BryanKAdamsTV. Bring your own Steam installation. This is an early public test, not a finished campaign or a hardware-certified release.
 
@@ -8,6 +8,18 @@ Unofficial native New Nintendo 3DS port by BryanKAdamsTV. Bring your own Steam i
 - Python 3.11+ with NumPy and FFmpeg available locally. Windows is the tested setup platform. The Python CLI is intended to be portable; macOS/Linux full setup has not been validated.
 - At least 2 GB free on your computer and 1 GB free on your FAT32 SD card. Back up your saves first.
 - For sound, your own DSP firmware dump if required by your homebrew environment.
+
+## Audio repair for existing players
+
+Already installed 0.1.0? You do not need to reinstall the CIA. The player is unchanged.
+The 0.1.1 Setup validates all 46 music tracks and 420 sound effects, including sound_darkjet, sound_cling1 and sound_cling2.
+It can rebuild only audio from your own compatible Steam installation in a NEW local folder.
+On Windows, run `powershell -File .\Setup.ps1 -AudioOnly`. Or run:
+
+    python setup/setup_castle.py --steam-install "PATH_TO_STEAM_INSTALL" --output "NEW_AUDIO_REPAIR_FOLDER" --audio-only
+
+Review the output, then merge only `3ds/castle-crashers/music` and `3ds/castle-crashers/sfx` into the corresponding folders on the SD card. Back up saves before changing files. No CIA, game extraction, or save data is included in audio-only staging.
+The new checks reject missing or invalid audio and never overwrite an existing staging directory.
 
 ## Install
 1. Extract this entire archive. In Steam, locate Castle Crashers via Properties > Installed Files > Browse.
@@ -26,7 +38,7 @@ If needed install NumPy with your local Python package manager, and install FFmp
 Circle Pad/D-pad moves or selects. A joins/confirms, START begins in the lobby. In game: Y light attack, X heavy attack, B jump, A item, L block, R magic, ZL/ZR cycle items. START pauses; A or START resumes, X toggles sound in pause. START+SELECT exits cleanly. On the map, D-pad moves and A enters the highlighted level. Checkpoint saves are not arbitrary mid-level saves.
 
 ## Current limitations
-Actual owner-local data and the exact matching player CXI were exercised in Azahar. Local conversion produced 233 game packages, four fonts and 466 owner-derived audio files, about 663 MiB. Combat, map navigation, checkpoint save/cold reload and pause/resume were tested. No complete campaign or physical console gameplay performance has been verified.
+Actual owner-local data and the exact matching player CXI were exercised in Azahar. Local conversion produced 233 game packages, four fonts and 466 owner-derived audio files, about 663 MiB. Combat, map navigation, checkpoint save/cold reload and pause/resume were tested. Two 3,400-frame Azahar replays with the complete audio pack recorded 79 effect callbacks per replay, no logged audio unavailability, and no underruns. These replays did not independently reproduce the three specific combat callbacks. No complete campaign or physical console gameplay performance has been verified.
 
 The original title/options flow and much of Remastered's menu/tutorial/story text are incomplete. The optional text extractor rejects unsupported source versions; a verified fallback recovers only two original lobby labels on the matching executable. Missing text and longer loading times are expected. Other revisions and multiplayer are unverified. Keep backups and report reproducible issues.
 
