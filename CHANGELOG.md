@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.5 - equipped weapon and pause save/exit
+- Correct actual equipped-weapon map icons.
+- Pause: Y opens Save and Exit; Y confirms save and returns to the world map, B cancels. Failed writes preserve the previous save and cancel exit without extra retries.
+- Controller-only 4,100-tick Azahar route retained XP 33, gold 4, weapon 3 and unlock flags, restored after cold process restart. Separate blocked-write fixture verified failure handling.
+- No game data or text changes; 0.1.4 players need only the CIA. All 17 setup tests passed. No complete campaign or 0.1.5 physical console validation. One confirmed Swamp Village merchant line remains unresolved.
+
 ## v0.1.4 - dialogue, map and freeze fixes
 - Recover 467 verified English rows (361 literal IDs and 106 dynamically selected rows) from the matching current Steam 3.3 executable. Restore original map labels, final magic trainer page and additional merchant bubbles.
 - Fix false GPU timeout on backwards emulator-clock samples using an independent bounded wait budget, and clamp negative profiling deltas; genuine stalls still stop safely. Retain the collision/combat-loop and looping PCM guards.

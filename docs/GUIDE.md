@@ -1,4 +1,4 @@
-# Castle Crashers 3DS - v0.1.4 experimental beta
+# Castle Crashers 3DS - v0.1.5 experimental beta
 
 Unofficial native New Nintendo 3DS port by BryanKAdamsTV. Bring your own Steam installation. This is an early public test, not a finished campaign or a hardware-certified release.
 
@@ -11,17 +11,21 @@ Unofficial native New Nintendo 3DS port by BryanKAdamsTV. Bring your own Steam i
 
 ## Downloads
 
-All files are available in the [v0.1.4 release](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.4). Verify SHA-256 against the included SHA256SUMS.txt.
+The player and Setup are in the [v0.1.5 release](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.5); the unchanged optional TextRepair is in the v0.1.4 release. Verify SHA-256 against the corresponding SHA256SUMS.txt.
 
 | File | Purpose | SHA-256 |
 | --- | --- | --- |
-| [CastleCrashers3DS-Setup-0.1.4.zip](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.4/CastleCrashers3DS-Setup-0.1.4.zip) | New installs | `d065fa5470bbe8e83f62f9cb0acf094b534939788d33b1eef0dbe2c5c1bf20ad` |
-| [CastleCrashers3DS-0.1.4.cia](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.4/CastleCrashers3DS-0.1.4.cia) | Existing installs | `5f8edfa9715b57818bd697ee6a9cc3b3621d1584bdae5449390813a8e82c900c` |
+| [CastleCrashers3DS-Setup-0.1.5.zip](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.5/CastleCrashers3DS-Setup-0.1.5.zip) | New installs | `cf4e2b73a15cb201b882c21f0bd5448f4d05904518aae539bd2fa58ae824d2f0` |
+| [CastleCrashers3DS-0.1.5.cia](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.5/CastleCrashers3DS-0.1.5.cia) | Existing installs | `6d867c6549e5b122446282fb9a814e2fc5d6d74bf3a51827f88fe048176d24c3` |
 | [CastleCrashers3DS-TextRepair-0.1.4.zip](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.4/CastleCrashers3DS-TextRepair-0.1.4.zip) | Refresh only dialogue | `644de8fd8b5ed424983e234a551b242e6b41813e2473732a086f4cba5066110c` |
+
+## Update from an earlier version
+
+Back up saves and install the standalone 0.1.5 CIA over the existing title using FBI; do not uninstall the old title first. Players on 0.1.4 do not need to reconvert game data, audio, or text. For older installs missing the expanded English table, use the unchanged 0.1.4 TextRepair below.
 
 ## Audio repair for existing players
 
-Already using 0.1.0–0.1.3? Back up your saves, then install the standalone 0.1.4 CIA over the existing application using FBI. Do not uninstall the old title first. The title ID and prepared data format are unchanged. For corrected NPC dialogue, also use the text-only repair below. Audio repair remains optional.
+Already using 0.1.0–0.1.3? Back up your saves, then install the standalone 0.1.5 CIA over the existing application using FBI. Do not uninstall the old title first. The title ID and prepared data format are unchanged. For corrected NPC dialogue, also use the text-only repair below. Audio repair remains optional.
 The Setup retains the 0.1.1 audio repair and validates all 46 music tracks and 420 sound effects, including sound_darkjet, sound_cling1 and sound_cling2.
 It can rebuild only audio from your own compatible Steam installation in a NEW local folder.
 On Windows, run `powershell -File .\Setup.ps1 -AudioOnly`. Or run:
@@ -33,7 +37,7 @@ The new checks reject missing or invalid audio and never overwrite an existing s
 
 ## Text-only repair for existing players
 
-The updated extractor recovers 467 verified English entries (361 literal IDs and 106 dynamically selected rows) from a matching owner-local current Steam 3.3 executable. New installs run it automatically if the full English extractor is unsupported. Existing installs need a refreshed strings_en.txt; the CIA alone cannot provide retail dialogue. Item and combat trainer first-page text was visibly restored in the ordinary Azahar gameplay route.
+The updated extractor recovers 467 verified English entries (361 literal IDs and 106 dynamically selected rows) from a matching owner-local current Steam 3.3 executable. New installs run it automatically if the full English extractor is unsupported. Existing installs that have not run the 0.1.4 repair need a refreshed strings_en.txt; the CIA alone cannot provide retail dialogue. Already using the 467-row 0.1.4 text table? Keep it unchanged. Item and combat trainer first-page text was visibly restored in the ordinary Azahar gameplay route.
 
 1. Extract the 0.1.4 TextRepair ZIP (Python 3 only; neither NumPy nor FFmpeg needed), or extract the full Setup ZIP and on Windows run `powershell -File .\Setup.ps1 -TextOnly`.
 2. Select your own installed Castle Crashers castle.exe and a NEW local output folder. Optionally select your old strings_en.txt to preserve other local rows.
@@ -54,12 +58,16 @@ For the full Setup ZIP, use `python setup/extract_verified_strings.py` instead. 
 
 Command (from the extracted folder):
 
-    python setup/setup_castle.py --steam-install "PATH_TO_STEAM_INSTALL" --output "NEW_LOCAL_STAGING_FOLDER" --player-cia "Castle-Crashers-3DS.cia" --expected-cia-sha256 5F8EDFA9715B57818BD697EE6A9CC3B3621D1584BDAE5449390813A8E82C900C
+    python setup/setup_castle.py --steam-install "PATH_TO_STEAM_INSTALL" --output "NEW_LOCAL_STAGING_FOLDER" --player-cia "Castle-Crashers-3DS.cia" --expected-cia-sha256 6D867C6549E5B122446282FB9A814E2FC5D6D74BF3A51827F88FE048176D24C3
 
 If needed install NumPy with your local Python package manager, and install FFmpeg separately. Python, NumPy, FFmpeg, Steam game files, audio and firmware are not included.
 
 ## Controls
-Circle Pad/D-pad moves or selects. A joins/confirms, START begins in the lobby. In game: Y light attack, X heavy attack, B jump, A item, L block, R magic, ZL/ZR cycle items. START pauses; A or START resumes, X toggles sound in pause. START+SELECT exits cleanly. On the map, D-pad moves and A enters the highlighted level. Checkpoint saves are not arbitrary mid-level saves.
+Circle Pad/D-pad moves or selects. A joins/confirms, START begins in the lobby. In game: Y light attack, X heavy attack, B jump, A item, L block, R magic, ZL/ZR cycle items. START pauses; A or START resumes, X toggles sound in pause. Y opens Save and Exit; Y confirms and returns to the world map, B cancels. A failed save cancels exit and leaves the previous save intact. START+SELECT exits cleanly. On the map, D-pad moves and A enters the highlighted level. Checkpoint saves are not arbitrary mid-level saves.
+
+## Equipped weapon and pause Save and Exit in 0.1.5
+
+Correct actual equipped-weapon icons on the map. A controller-only 4,100-tick Azahar route retained XP 33, gold 4, weapon 3 and unlock flags; a new process restored those values. A blocked-write fixture preserved the previous save and canceled exit, with no extra retry. This release has not been validated on a physical New 3DS. A prior v0.1.4 first-boss hardware report is not v0.1.5 validation.
 
 ## GPU-clock timeout fix in 0.1.4
 

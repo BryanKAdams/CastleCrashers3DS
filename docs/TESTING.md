@@ -1,4 +1,4 @@
-# v0.1.4 testing and limitations
+# v0.1.5 testing and limitations
 
 ## Emulator evidence
 - Normal boot enters character selection at about 30 guest ticks/s, not a complete original title flow.
@@ -31,11 +31,16 @@
 - A negative emulator clock delta previously underflowed the GPU wait timer. Targeted regression exercised the independent bounded wait budget and profiling clamp. Genuine GPU stalls still stop safely; the reporter needs to retest the precise natural freeze.
 - All 17 packaged tests passed after the final documentation-only repack. Installer and text extractor code are identical to the tested candidate.
 
+## 0.1.5 equipped weapon and pause save/exit
+- 4,100 ticks of ordinary controller-only Azahar gameplay verified the equipped-weapon display and pause Save and Exit route. XP 33, gold 4, weapon 3 and unlock flags survived the save and cold process reload.
+- Separate blocked-write fixture left the prior save intact and canceled the map exit without additional retries. This is targeted failure evidence, not exhaustive filesystem fault testing.
+- All 17 packaged installer tests passed. The 467-row extractor is identical to the v0.1.4 release, no recook needed.
+
 ## Hardware
-No physical console gameplay run of the frozen player. Earlier synthetic GPU benchmarks are not gameplay FPS evidence. No end-to-end campaign, multiplayer, all characters/levels, or older console compatibility claim.
+No physical console gameplay run of the v0.1.5 frozen player. A prior v0.1.4 first-boss hardware report does not validate this release. Earlier synthetic GPU benchmarks are not gameplay FPS evidence. No end-to-end campaign, multiplayer, all characters/levels, or older console compatibility claim.
 
 ## Remaining limitations
 Missing original title/options and remaining menu/tutorial/dialogue text, some imperfect visuals, potential long first loads and later-game memory issues. Full story progression, broad storefront/revision compatibility, and physical hardware performance unverified. Requires New 3DS extended application memory; homebrew launcher 3DSX is not supported. Checkpoint save behavior only, not arbitrary mid-level saving. Keep backups.
 
 ## Release identity
-The standalone CIA and included CIA are byte-identical. SHA-256 5F8EDFA9715B57818BD697EE6A9CC3B3621D1584BDAE5449390813A8E82C900C. Code-only ExeFS, generic Homebrew icon, no RomFS or commercial assets. Exact matching CXI tested in Azahar.
+The standalone CIA and included CIA are byte-identical. SHA-256 6D867C6549E5B122446282FB9A814E2FC5D6D74BF3A51827F88FE048176D24C3. Code-only ExeFS, generic Homebrew icon, no RomFS or commercial assets. Exact matching CXI tested in Azahar.
