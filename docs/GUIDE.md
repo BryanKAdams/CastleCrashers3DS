@@ -1,48 +1,38 @@
-# Castle Crashers 3DS — development setup guide
+# Castle Crashers 3DS - v0.1.0 experimental beta
 
-[Home](../README.md) · [Testing](TESTING.md) · [Status](../CHANGELOG.md)
+Unofficial native New Nintendo 3DS port by BryanKAdamsTV. Bring your own Steam installation. This is an early public test, not a finished campaign or a hardware-certified release.
 
-This is a **planned setup workflow**, not a download or an installation guarantee. Wait for an approved release before trying to install a player.
+## What you need
+- New Nintendo 3DS, New 3DS XL or New 2DS XL with homebrew support and FBI. Original 3DS models are not supported.
+- Your own compatible Steam Castle Crashers installation; other game revisions are unverified.
+- Python 3.11+ with NumPy and FFmpeg available locally. Windows is the tested setup platform. The Python CLI is intended to be portable; macOS/Linux full setup has not been validated.
+- At least 2 GB free on your computer and 1 GB free on your FAT32 SD card. Back up your saves first.
+- For sound, your own DSP firmware dump if required by your homebrew environment.
 
-## Before setup
+## Install
+1. Extract this entire archive. In Steam, locate Castle Crashers via Properties > Installed Files > Browse.
+2. On Windows, run `powershell -File .\Setup.ps1` from the extracted folder, or use the direct command below. If your configuration blocks scripts, use the Python command instead of disabling security.
+3. Select your Steam installation and a NEW local staging folder. Setup checks the data, converts your own audio locally and stages the CIA. It refuses existing directories and does not write to your card.
+4. Review the generated 3ds/ and cias/ folders. Back up any existing save.dat and merge the folders into the SD card root; never replace an existing save.
+5. Insert the SD card into your console while powered off, then install the CIA with FBI and launch from HOME.
 
-- A New 3DS, New 3DS XL or New 2DS XL with homebrew support. Original models are outside the current target; exact player support will be confirmed with release evidence.
-- Use Steam's **Library → Castle Crashers → Properties → Installed Files → Browse** to locate your own installation. Do not use files obtained from other people. Other revisions may not be compatible.
-- Back up the SD card and any existing save files. Select a new output directory that does not already exist on the computer.
-- The proposed setup creates files locally from your own installation; it is not a download of game files. It needs no Steam login details or signing keys.
+Command (from the extracted folder):
 
-- For audio, the console or emulator needs its own legitimate DSP firmware dump in `3ds/dspfirm.cdc` if required by the user’s homebrew environment. The setup package will never include this firmware.
-- The current development staging wrapper has been tested locally on the owner's own Steam installation. The optional English text extractor does not support this Remastered executable's menu table; it reports an unavailable text table rather than generating guessed text. It is not available to players yet. The development workflow uses Python, NumPy and a locally installed FFmpeg.
+    python setup/setup_castle.py --steam-install "PATH_TO_STEAM_INSTALL" --output "NEW_LOCAL_STAGING_FOLDER" --player-cia "Castle-Crashers-3DS.cia" --expected-cia-sha256 E98B128046425C763E72AAE768550BD9AD19AF667140DF4EFF336D854E658B95
 
-## Proposed Setup and installation workflow
+If needed install NumPy with your local Python package manager, and install FFmpeg separately. Python, NumPy, FFmpeg, Steam game files, audio and firmware are not included.
 
-1. Download a future approved setup package from this repository's Releases page. Verify the published checksum for that package.
-2. Extract all of Setup and select the local Steam installation. Setup will validate the expected package layout and generate the prepared data in a new folder.
-3. Review the prepared output. Only after a successful conversion, copy the generated `3ds/` and `cias/` folders to the SD card's root. Never delete or overwrite existing saves. 
-4. With the console powered off, reinsert the SD card and use FBI to install the approved player CIA. Never use the diagnostic build or install an unsigned package from an unknown source.
-5. Launch the player and follow the version-specific controls and save instructions in the release notes.
+## Controls
+Circle Pad/D-pad moves or selects. A joins/confirms, START begins in the lobby. In game: Y light attack, X heavy attack, B jump, A item, L block, R magic, ZL/ZR cycle items. START pauses; A or START resumes, X toggles sound in pause. START+SELECT exits cleanly. On the map, D-pad moves and A enters the highlighted level. Checkpoint saves are not arbitrary mid-level saves.
 
-The expected SD layout is:
+## Current limitations
+Actual owner-local data and the exact matching player CXI were exercised in Azahar. Local conversion produced 233 game packages, four fonts and 466 owner-derived audio files, about 663 MiB. Combat, map navigation, checkpoint save/cold reload and pause/resume were tested. No complete campaign or physical console gameplay performance has been verified.
 
-```text
-sdmc:/3ds/castle-crashers/
-  bsps/
-  game/
-  levels/
-  fonts/
-  cooked/             (optional local cache, if supported)
-  music/              (owner-derived PCM16, stereo, 32 kHz)
-  sfx/                (owner-derived PCM16, stereo, 32 kHz)
-  strings_en.txt      (optional verified owner-extracted English text)
-  save.dat            (player data; never overwrite during updates)
-sdmc:/cias/
-  Castle-Crashers-3DS.cia  (future approved player, not diagnostic)
-```
+The original title/options flow and much of Remastered's menu/tutorial/story text are incomplete. The optional text extractor rejects unsupported source versions; a verified fallback recovers only two original lobby labels on the matching executable. Missing text and longer loading times are expected. Other revisions and multiplayer are unverified. Keep backups and report reproducible issues.
 
-The current development player supports loading uncooked data, at a performance cost. The tested local staging consumed approximately 663 MiB including the development CIA and converted audio. Final beta packaging and storage requirements are not finalized.
+This CIA is asset-free and has a generic Homebrew icon. Private personalized artwork/music are not distributed. The standalone CIA does not work without locally prepared matching game data. Never share your converted files, audio, firmware or saves.
 
-## Troubleshooting and reports
+Support: https://discord.gg/WD84X5wzyX
+Updates: https://github.com/BryanKAdams/CastleCrashers3DS/releases
 
-Do not disable security software to run a downloaded file. If setup cannot find the expected local data layout or rejects the game revision, stop and report the error via [Discord](https://discord.gg/WD84X5wzyX) or the repository's issue form, after beta release.
-
-Record the player version, exact console model (or emulator version), game version, scene, display/audio settings, and steps to reproduce. Never attach game files, music, save files, personal paths, or identifying information.
+Development uses extensive AI coding assistance. Credit to cc-vita and the other upstream contributors; see THIRD_PARTY_NOTICES.md and licenses/. Independent fan project, not endorsed by The Behemoth or Nintendo.
