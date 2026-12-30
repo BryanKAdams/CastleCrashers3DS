@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.2 - magic trail fix
+- Correct character-specific magic charge aura; particles expire instead of repeating after R release.
+- Green Knight, Pink Knight and Hatty verified with real controller sequences in Azahar; no skipped draws or audio underruns.
+- Same title ID and data format; existing users can update only the CIA. Audio-only repair from 0.1.1 remains available.
+
 ## v0.1.1 - audio setup update
 - Added audio-only repair for existing installations; no CIA reinstall or game extraction needed.
 - Validates all 46 music and 420 SFX entries, including darkjet and cling1/2. Rejects incomplete, duplicate or malformed outputs.

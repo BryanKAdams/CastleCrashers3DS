@@ -1,4 +1,4 @@
-# v0.1.1 testing and limitations
+# v0.1.2 testing and limitations
 
 ## Emulator evidence
 - Normal boot enters character selection at about 30 guest ticks/s, not a complete original title flow.
@@ -14,6 +14,11 @@
 - 13 synthetic setup and text tests passed with the distributed package, including missing-required-effect rejection despite a correct count, invalid PCM rejection and existing-folder preservation.
 - Two 3,400-frame emulator replays using the complete audio pack completed with 79 SFX callbacks per run and zero underruns or logged unavailable audio. They did not independently reproduce the three specific combat callbacks. No new player build was required.
 
+## 0.1.2 magic charge regression
+- Matched 1,300-frame old/new Green Knight runs reproduced the wrong looping particles and verified the correction. Pink Knight and Hatty each passed 1,250-frame controller-only runs.
+- All corrected runs emitted the selected effect while holding R; the original particle art faded after release. No skipped draws or audio underruns.
+- No data conversion or audio changes; exact released CXI contents match the tested player.
+
 ## Hardware
 No physical console gameplay run of the frozen player. Earlier synthetic GPU benchmarks are not gameplay FPS evidence. No end-to-end campaign, multiplayer, all characters/levels, or older console compatibility claim.
 
@@ -21,4 +26,4 @@ No physical console gameplay run of the frozen player. Earlier synthetic GPU ben
 Missing original title/options and much menu/tutorial/dialogue text, some imperfect visuals, potential long first loads and later-game memory issues. Full story progression, broad storefront/revision compatibility, and physical hardware performance unverified. Requires New 3DS extended application memory; homebrew launcher 3DSX is not supported. Checkpoint save behavior only, not arbitrary mid-level saving. Keep backups.
 
 ## Release identity
-The standalone CIA and included CIA are byte-identical. SHA-256 E98B128046425C763E72AAE768550BD9AD19AF667140DF4EFF336D854E658B95. Code-only ExeFS, generic Homebrew icon, no RomFS or commercial assets. Exact matching CXI tested in Azahar.
+The standalone CIA and included CIA are byte-identical. SHA-256 A090BB6BE77C3541C3CE1AA66D50AB7332206E09CBB17B9E639C402580B82EAB. Code-only ExeFS, generic Homebrew icon, no RomFS or commercial assets. Exact matching CXI tested in Azahar.

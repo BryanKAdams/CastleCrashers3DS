@@ -1,4 +1,4 @@
-# Castle Crashers 3DS - v0.1.1 experimental beta — audio setup update
+# Castle Crashers 3DS - v0.1.2 experimental beta - magic trail fix
 
 Unofficial native New Nintendo 3DS port by BryanKAdamsTV. Bring your own Steam installation. This is an early public test, not a finished campaign or a hardware-certified release.
 
@@ -11,8 +11,8 @@ Unofficial native New Nintendo 3DS port by BryanKAdamsTV. Bring your own Steam i
 
 ## Audio repair for existing players
 
-Already installed 0.1.0? You do not need to reinstall the CIA. The player is unchanged.
-The 0.1.1 Setup validates all 46 music tracks and 420 sound effects, including sound_darkjet, sound_cling1 and sound_cling2.
+Already using 0.1.0 or 0.1.1? Back up your saves, then install the standalone 0.1.2 CIA over the existing application using FBI. Do not uninstall the old title first. The title ID and prepared data format are unchanged; no need to reconvert game data. If your audio is incomplete, use the repair below.
+The Setup retains the 0.1.1 audio repair and validates all 46 music tracks and 420 sound effects, including sound_darkjet, sound_cling1 and sound_cling2.
 It can rebuild only audio from your own compatible Steam installation in a NEW local folder.
 On Windows, run `powershell -File .\Setup.ps1 -AudioOnly`. Or run:
 
@@ -30,12 +30,16 @@ The new checks reject missing or invalid audio and never overwrite an existing s
 
 Command (from the extracted folder):
 
-    python setup/setup_castle.py --steam-install "PATH_TO_STEAM_INSTALL" --output "NEW_LOCAL_STAGING_FOLDER" --player-cia "Castle-Crashers-3DS.cia" --expected-cia-sha256 E98B128046425C763E72AAE768550BD9AD19AF667140DF4EFF336D854E658B95
+    python setup/setup_castle.py --steam-install "PATH_TO_STEAM_INSTALL" --output "NEW_LOCAL_STAGING_FOLDER" --player-cia "Castle-Crashers-3DS.cia" --expected-cia-sha256 A090BB6BE77C3541C3CE1AA66D50AB7332206E09CBB17B9E639C402580B82EAB
 
 If needed install NumPy with your local Python package manager, and install FFmpeg separately. Python, NumPy, FFmpeg, Steam game files, audio and firmware are not included.
 
 ## Controls
 Circle Pad/D-pad moves or selects. A joins/confirms, START begins in the lobby. In game: Y light attack, X heavy attack, B jump, A item, L block, R magic, ZL/ZR cycle items. START pauses; A or START resumes, X toggles sound in pause. START+SELECT exits cleanly. On the map, D-pad moves and A enters the highlighted level. Checkpoint saves are not arbitrary mid-level saves.
+
+## Magic trail fix in 0.1.2
+
+The charge aura now selects the character-specific particle effect and fades after R is released. Green Knight, Pink Knight and Hatty were verified in controller-only Azahar runs with no skipped draws or audio underruns. No hardware test performed.
 
 ## Current limitations
 Actual owner-local data and the exact matching player CXI were exercised in Azahar. Local conversion produced 233 game packages, four fonts and 466 owner-derived audio files, about 663 MiB. Combat, map navigation, checkpoint save/cold reload and pause/resume were tested. Two 3,400-frame Azahar replays with the complete audio pack recorded 79 effect callbacks per replay, no logged audio unavailability, and no underruns. These replays did not independently reproduce the three specific combat callbacks. No complete campaign or physical console gameplay performance has been verified.
