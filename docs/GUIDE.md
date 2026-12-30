@@ -8,8 +8,11 @@ This is a **planned setup workflow**, not a download or an installation guarante
 
 - A New 3DS, New 3DS XL or New 2DS XL with homebrew support. Original models are outside the current target; exact player support will be confirmed with release evidence.
 - Use Steam's **Library → Castle Crashers → Properties → Installed Files → Browse** to locate your own installation. Do not use files obtained from other people. Other revisions may not be compatible.
-- Back up the SD card and any existing save files. Select a new, empty output directory on the computer.
+- Back up the SD card and any existing save files. Select a new output directory that does not already exist on the computer.
 - The proposed setup creates files locally from your own installation; it is not a download of game files. It needs no Steam login details or signing keys.
+
+- For audio, the console or emulator needs its own legitimate DSP firmware dump in `3ds/dspfirm.cdc` if required by the user’s homebrew environment. The setup package will never include this firmware.
+- The current development staging wrapper has been tested locally on the owner's own Steam installation. It is not available to players yet. The development workflow uses Python, NumPy and a locally installed FFmpeg.
 
 ## Proposed Setup and installation workflow
 
@@ -23,18 +26,19 @@ The expected SD layout is:
 
 ```text
 sdmc:/3ds/castle-crashers/
+  bsps/
   game/
   levels/
   fonts/
   cooked/             (optional local cache, if supported)
-  music/              (owner-derived audio, only if the approved build requires it)
-  sfx/                (owner-derived audio, only if the approved build requires it)
+  music/              (owner-derived PCM16, stereo, 32 kHz)
+  sfx/                (owner-derived PCM16, stereo, 32 kHz)
   save.dat            (player data; never overwrite during updates)
 sdmc:/cias/
-  castle-game.cia    (future approved player, not diagnostic)
+  Castle-Crashers-3DS.cia  (future approved player, not diagnostic)
 ```
 
-The current development player supports loading uncooked data, at a performance cost. The exact beta packaging and storage requirements are not finalized.
+The current development player supports loading uncooked data, at a performance cost. The tested local staging consumed approximately 663 MiB including the development CIA and converted audio. Final beta packaging and storage requirements are not finalized.
 
 ## Troubleshooting and reports
 
