@@ -1,42 +1,27 @@
-<div align="center">
-
 # Castle Crashers 3DS
 
-**An unofficial native New Nintendo 3DS port by BryanKAdamsTV.**  
-Bring your own Steam copy of Castle Crashers.
+**Unofficial native New Nintendo 3DS port by BryanKAdamsTV.**
 
-[![New 3DS family](https://img.shields.io/badge/console-New%203DS%20family-0A84FF?style=for-the-badge)](#what-you-need)
-[![Development](https://img.shields.io/badge/status-development%20preview-FFB000?style=for-the-badge)](#development-status)
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/WD84X5wzyX)
+[Download experimental beta v0.1.0](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.0) | [Setup guide](docs/GUIDE.md) | [Testing](docs/TESTING.md) | [Discord](https://discord.gg/WD84X5wzyX)
 
-[Development status](#development-status) · [Setup guide](docs/GUIDE.md) · [Testing and limitations](docs/TESTING.md) · [Changes](CHANGELOG.md) · [Rights and distribution](RIGHTS.md)
-
-</div>
-
-> [!IMPORTANT]
-> The player is not yet a released beta. There is no public download. This repository is reserved for support, documentation, and approved future releases; it does not contain the game player source, game files, converted artwork/audio, saves, or a prepared SD card.
-
-## Development status
-
-The native player uses the cc-vita Flash engine adapted to the PICA200 graphics hardware. The opening sequence, character selection, barracks and some gameplay controls have been demonstrated using actual user-owned game files in an emulator.
-
-No full playthrough or assembled player release has been validated yet. Synthetic renderer tests have run on a physical New 3DS XL, but are not claims about real gameplay speed. See [testing and limitations](docs/TESTING.md).
+> Early public test: real gameplay tested in Azahar, not yet verified on a physical console. Expect missing original dialogue, incomplete menus, slow loads and other bugs. A complete campaign is not validated.
 
 ## What you need
+- Homebrewed **New** Nintendo 3DS, New 3DS XL or New 2DS XL with FBI. Original 3DS models are not supported.
+- Your own compatible Steam copy of Castle Crashers.
+- Python 3.11+, NumPy and FFmpeg, installed separately. Windows setup tested; macOS/Linux CLI intended but unverified.
+- FAT32 SD card, at least 1 GB free, and backups of existing saves.
 
-| | |
-| --- | --- |
-| Console | A **New** Nintendo 3DS family console with homebrew support. Original 3DS hardware is not supported by this development target. |
-| Game | Your own legitimately installed Steam copy of Castle Crashers. Compatibility with other game versions is unverified. |
-| Computer | Planned Windows local setup workflow; the release installer is not yet available. |
-| SD card | Back up existing saves and files before preparing any game. |
+Download the Setup ZIP (recommended). Its asset-free CIA comes with local data conversion scripts. The separate CIA is only for users who already have matching prepared data. Follow the guide to convert your own installation; no game files are included.
 
-## Community and support
+## What works in the current build
+Native ARM11/PICA200 gameplay via an adapted cc-vita engine. Controller-operated character selection, intro, early combat, map navigation, checkpoint saves/cold reload, pause/resume and clean exit were exercised in Azahar. Sound initialized and tested with owner-local data. See testing for scope and remaining limitations.
 
-Join [Discord](https://discord.gg/WD84X5wzyX) for development updates. When the beta is available, report reproducible issues with your version, hardware or emulator, scene, and steps. Do not attach copyrighted game data, music, saves, keys or personal information.
+## Support
+[Discord](https://discord.gg/WD84X5wzyX) | [Report a bug](https://github.com/BryanKAdams/CastleCrashers3DS/issues/new/choose)
 
-Development uses AI coding assistance. Thanks to [cc-vita](https://github.com/unclejahjah/cc-vita) and the other open-source projects that make this port possible. [Third-party notices](THIRD_PARTY_NOTICES.md).
+Report build, console/emulator, scene and steps. Do not post copyrighted game files, converted data, firmware, saves or keys.
 
----
+This repository hosts release builds, setup tools in the release ZIP, instructions and support, not the private player source. Development uses extensive AI coding assistance. Thanks to [cc-vita](https://github.com/unclejahjah/cc-vita), [ethteck/castlecrashers](https://github.com/ethteck/castlecrashers) and other upstream contributors. See [third-party notices](THIRD_PARTY_NOTICES.md) and [rights](RIGHTS.md).
 
-Castle Crashers and related characters, artwork, music, and trademarks belong to The Behemoth or their respective rights holders. This unofficial fan project is independent of The Behemoth and Nintendo.
+Independent fan project. Castle Crashers, its music, art, characters and trademarks belong to The Behemoth or their respective rights holders.
