@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.1.6 crowded encounter performance
+
+- Cache frequently repeated small sound effects in a bounded 3 MiB PCM cache. Large effects and music still stream from local data.
+- Reduce repeated ActionScript property/child and SWF symbol lookups without changing game behavior.
+- Matched Azahar stress fixtures: slime encounter mean guest script/update time 18.41 to 7.44 ms (59.6% lower); troll encounter 16.31 to 14.78 ms (9.4% lower). Worst troll spike did not improve.
+- All 108 matched top/bottom images were byte-identical; sampled actor state matched, with no skipped draws or audio underruns. This is targeted emulator evidence, not physical hardware FPS. Experimental VRAM staging is not included in the shipping player.
+- No new data or audio conversion is required when upgrading from 0.1.5; existing prepared data and saves remain compatible.
+
+
 ## v0.1.5 - equipped weapon and pause save/exit
 - Correct actual equipped-weapon map icons.
 - Pause: Y opens Save and Exit; Y confirms save and returns to the world map, B cancels. Failed writes preserve the previous save and cancel exit without extra retries.

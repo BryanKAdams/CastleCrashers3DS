@@ -1,4 +1,4 @@
-# v0.1.5 testing and limitations
+# v0.1.6 testing and limitations
 
 ## Emulator evidence
 - Normal boot enters character selection at about 30 guest ticks/s, not a complete original title flow.
@@ -36,11 +36,21 @@
 - Separate blocked-write fixture left the prior save intact and canceled the map exit without additional retries. This is targeted failure evidence, not exhaustive filesystem fault testing.
 - All 17 packaged installer tests passed. The 467-row extractor is identical to the v0.1.4 release, no recook needed.
 
+## 0.1.6 crowded encounter performance
+
+- Cache frequently repeated small sound effects in a bounded 3 MiB PCM cache. Large effects and music still stream from local data.
+- Reduce repeated ActionScript property/child and SWF symbol lookups without changing game behavior.
+- Matched Azahar stress fixtures: slime encounter mean guest script/update time 18.41 to 7.44 ms (59.6% lower); troll encounter 16.31 to 14.78 ms (9.4% lower). Worst troll spike did not improve.
+- All 108 matched top/bottom images were byte-identical; sampled actor state matched, with no skipped draws or audio underruns. This is targeted emulator evidence, not physical hardware FPS. Experimental VRAM staging is not included in the shipping player.
+- No new data or audio conversion is required when upgrading from 0.1.5; existing prepared data and saves remain compatible.
+
+All 17 synthetic installer and text-extractor tests passed with the packaged 0.1.6 setup. The standalone and packaged CIA match byte for byte.
+
 ## Hardware
-No physical console gameplay run of the v0.1.5 frozen player. A prior v0.1.4 first-boss hardware report does not validate this release. Earlier synthetic GPU benchmarks are not gameplay FPS evidence. No end-to-end campaign, multiplayer, all characters/levels, or older console compatibility claim.
+No completed physical console gameplay run of the v0.1.6 frozen player. A separate VRAM diagnostic stalled on the first GPU frame; the diagnostic is not the released player. A prior v0.1.4 first-boss hardware report does not validate this release. Earlier synthetic GPU benchmarks are not gameplay FPS evidence. No end-to-end campaign, multiplayer, all characters/levels, or older console compatibility claim.
 
 ## Remaining limitations
 Missing original title/options and remaining menu/tutorial/dialogue text, some imperfect visuals, potential long first loads and later-game memory issues. Full story progression, broad storefront/revision compatibility, and physical hardware performance unverified. Requires New 3DS extended application memory; homebrew launcher 3DSX is not supported. Checkpoint save behavior only, not arbitrary mid-level saving. Keep backups.
 
 ## Release identity
-The standalone CIA and included CIA are byte-identical. SHA-256 6D867C6549E5B122446282FB9A814E2FC5D6D74BF3A51827F88FE048176D24C3. Code-only ExeFS, generic Homebrew icon, no RomFS or commercial assets. Exact matching CXI tested in Azahar.
+The standalone CIA and included CIA are byte-identical. SHA-256 02CF164D24CAE2A3FE1A81BF23F64DC364DDC74832C49F81685766AF4B06A00B. Code-only ExeFS, generic Homebrew icon, no RomFS or commercial assets. Exact matching CXI tested in Azahar.

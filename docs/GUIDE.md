@@ -1,4 +1,4 @@
-# Castle Crashers 3DS - v0.1.5 experimental beta
+# Castle Crashers 3DS - v0.1.6 experimental beta
 
 Unofficial native New Nintendo 3DS port by BryanKAdamsTV. Bring your own Steam installation. This is an early public test, not a finished campaign or a hardware-certified release.
 
@@ -11,21 +11,21 @@ Unofficial native New Nintendo 3DS port by BryanKAdamsTV. Bring your own Steam i
 
 ## Downloads
 
-The player and Setup are in the [v0.1.5 release](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.5); the unchanged optional TextRepair is in the v0.1.4 release. Verify SHA-256 against the corresponding SHA256SUMS.txt.
+The player and Setup are in the [v0.1.6 release](https://github.com/BryanKAdams/CastleCrashers3DS/releases/tag/v0.1.6); the unchanged optional TextRepair is in the v0.1.4 release. Verify SHA-256 against the corresponding SHA256SUMS.txt.
 
 | File | Purpose | SHA-256 |
 | --- | --- | --- |
-| [CastleCrashers3DS-Setup-0.1.5.zip](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.5/CastleCrashers3DS-Setup-0.1.5.zip) | New installs | `cf4e2b73a15cb201b882c21f0bd5448f4d05904518aae539bd2fa58ae824d2f0` |
-| [CastleCrashers3DS-0.1.5.cia](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.5/CastleCrashers3DS-0.1.5.cia) | Existing installs | `6d867c6549e5b122446282fb9a814e2fc5d6d74bf3a51827f88fe048176d24c3` |
+| [CastleCrashers3DS-Setup-0.1.6.zip](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.6/CastleCrashers3DS-Setup-0.1.6.zip) | New installs | `ce6fd240456fcd734ca12f3b5873d3d9a27005dd61a45efdee3bb57289ac09af` |
+| [CastleCrashers3DS-0.1.6.cia](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.6/CastleCrashers3DS-0.1.6.cia) | Existing installs | `02cf164d24cae2a3fe1a81bf23f64dc364ddc74832c49f81685766af4b06a00b` |
 | [CastleCrashers3DS-TextRepair-0.1.4.zip](https://github.com/BryanKAdams/CastleCrashers3DS/releases/download/v0.1.4/CastleCrashers3DS-TextRepair-0.1.4.zip) | Refresh only dialogue | `644de8fd8b5ed424983e234a551b242e6b41813e2473732a086f4cba5066110c` |
 
 ## Update from an earlier version
 
-Back up saves and install the standalone 0.1.5 CIA over the existing title using FBI; do not uninstall the old title first. Players on 0.1.4 do not need to reconvert game data, audio, or text. For older installs missing the expanded English table, use the unchanged 0.1.4 TextRepair below.
+Back up saves and install the standalone 0.1.6 CIA over the existing title using FBI; do not uninstall the old title first. Players on 0.1.4 or 0.1.5 do not need to reconvert game data, audio, or text. For older installs missing the expanded English table, use the unchanged 0.1.4 TextRepair below.
 
 ## Audio repair for existing players
 
-Already using 0.1.0–0.1.3? Back up your saves, then install the standalone 0.1.5 CIA over the existing application using FBI. Do not uninstall the old title first. The title ID and prepared data format are unchanged. For corrected NPC dialogue, also use the text-only repair below. Audio repair remains optional.
+Already using 0.1.0–0.1.3? Back up your saves, then install the standalone 0.1.6 CIA over the existing application using FBI. Do not uninstall the old title first. The title ID and prepared data format are unchanged. For corrected NPC dialogue, also use the text-only repair below. Audio repair remains optional.
 The Setup retains the 0.1.1 audio repair and validates all 46 music tracks and 420 sound effects, including sound_darkjet, sound_cling1 and sound_cling2.
 It can rebuild only audio from your own compatible Steam installation in a NEW local folder.
 On Windows, run `powershell -File .\Setup.ps1 -AudioOnly`. Or run:
@@ -58,12 +58,20 @@ For the full Setup ZIP, use `python setup/extract_verified_strings.py` instead. 
 
 Command (from the extracted folder):
 
-    python setup/setup_castle.py --steam-install "PATH_TO_STEAM_INSTALL" --output "NEW_LOCAL_STAGING_FOLDER" --player-cia "Castle-Crashers-3DS.cia" --expected-cia-sha256 6D867C6549E5B122446282FB9A814E2FC5D6D74BF3A51827F88FE048176D24C3
+    python setup/setup_castle.py --steam-install "PATH_TO_STEAM_INSTALL" --output "NEW_LOCAL_STAGING_FOLDER" --player-cia "Castle-Crashers-3DS.cia" --expected-cia-sha256 02CF164D24CAE2A3FE1A81BF23F64DC364DDC74832C49F81685766AF4B06A00B
 
 If needed install NumPy with your local Python package manager, and install FFmpeg separately. Python, NumPy, FFmpeg, Steam game files, audio and firmware are not included.
 
 ## Controls
 Circle Pad/D-pad moves or selects. A joins/confirms, START begins in the lobby. In game: Y light attack, X heavy attack, B jump, A item, L block, R magic, ZL/ZR cycle items. START pauses; A or START resumes, X toggles sound in pause. Y opens Save and Exit; Y confirms and returns to the world map, B cancels. A failed save cancels exit and leaves the previous save intact. START+SELECT exits cleanly. On the map, D-pad moves and A enters the highlighted level. Checkpoint saves are not arbitrary mid-level saves.
+
+## 0.1.6 crowded encounter performance
+
+- Cache frequently repeated small sound effects in a bounded 3 MiB PCM cache. Large effects and music still stream from local data.
+- Reduce repeated ActionScript property/child and SWF symbol lookups without changing game behavior.
+- Matched Azahar stress fixtures: slime encounter mean guest script/update time 18.41 to 7.44 ms (59.6% lower); troll encounter 16.31 to 14.78 ms (9.4% lower). Worst troll spike did not improve.
+- All 108 matched top/bottom images were byte-identical; sampled actor state matched, with no skipped draws or audio underruns. This is targeted emulator evidence, not physical hardware FPS. Experimental VRAM staging is not included in the shipping player.
+- No new data or audio conversion is required when upgrading from 0.1.5; existing prepared data and saves remain compatible.
 
 ## Equipped weapon and pause Save and Exit in 0.1.5
 
